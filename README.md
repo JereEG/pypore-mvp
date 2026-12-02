@@ -1,6 +1,6 @@
-# Pypore - Identidad Soberana Ganadera - MVP
+# Pypore - Trazabilidad Ganadera Bovina - MVP
 
-Plataforma de trazabilidad inmutable para ganado (**punta de lanza en rodeo bubalino del NEA** con escalamiento a ganado bovino), orientada al cumplimiento de la normativa europea **EUDR** (Reglamento de la UE sobre productos libres de deforestación). Cada hito del animal (nacimiento, vacunación, pesaje, traslado) se ancla en **Hedera Consensus Service (HCS)** como fuente de verdad inmutable mientras el productor conserva la soberanía sobre sus datos frente a SENASA y frigoríficos.
+Plataforma de trazabilidad inmutable para ganado vacuno, orientada al cumplimiento de la normativa europea **EUDR** (Reglamento de la UE sobre productos libres de deforestación) y a la identificación electrónica obligatoria. Cada hito del animal (nacimiento, vacunación, pesaje, traslado) se ancla en **Hedera Consensus Service (HCS)** como fuente de verdad inmutable mientras el establecimiento controla qué datos comerciales comparte con SENASA y frigoríficos.
 
 ## Declaración de Originalidad
 
@@ -10,15 +10,14 @@ Este proyecto fue desarrollado desde cero durante el **Ideathon NEA TECH 2026** 
 
 El diseño de producción de Pyporé combina dos capas complementarias:
 
-1. **Base de Datos Tradicional (Capa Operativa y Privada):** Almacenamiento relacional de establecimientos, rodeos, métricas comerciales sensibles, políticas de soberanía del productor y cola de sincronización offline para operación sin conectividad en el corral. Garantiza consultas instantáneas, generación de guías/certificados imprimibles y resguardo de la privacidad comercial fuera de cadena pública.
+1. **Base de Datos Tradicional (Capa Operativa y Privada):** Almacenamiento relacional de establecimientos, rodeos vacunos, métricas comerciales sensibles, políticas de visibilidad y cola de sincronización offline para operación sin conectividad en el campo. Garantiza consultas instantáneas, generación de guías/certificados imprimibles y resguardo de la privacidad comercial fuera de cadena pública.
 2. **Hedera Consensus Service — HCS (Fuente de Verdad Inmutable):** Anclaje criptográfico de hashes SHA-256 encadenados (`previousHash`), firmas verificables (Triple Firma) y sellado temporal de consenso a costo fijo predecible (`$0.0001 USD` por mensaje). Permite auditar matemáticamente que ningún registro almacenado en la DB tradicional fue alterado retroactivamente.
 
 ## Funcionalidades
 
-- **Landing Institucional (`/`):** Propuesta de valor, estrategia beachhead en el Búfalo de Agua (humedales libres de deforestación), tesis de inversión, arquitectura híbrida, historia, valores y convocatoria.
+- **Landing Institucional (`/`):** Propuesta de valor comercial para ganadería bovina, tesis de inversión (`SaaS + fee por lote`), arquitectura híbrida, historia, pilares operativos y equipo.
 - **Demo Interactiva (`/demo`):**
-  - **Selector de Rodeo:** Alterna en vivo entre **Búfalo Mediterráneo (`AR-05-BUF-0108`, Punta de Lanza)** y **Bovino Braford (`AR-05-8842-A`)**.
-  - **Pasaporte y Trazabilidad:** Línea de tiempo del ejemplar con enlaces verificables a Hashscan.
+  - **Pasaporte y Trazabilidad Bovina:** Línea de tiempo del ejemplar (`AR-05-8842-A · Braford`) con enlaces verificables a Hashscan.
   - **Control Instantáneo por QR & Guía DTA:** Modal nativo imprimible para auditoría en ruta, Prefectura y frigoríficos.
   - **Soberanía de Datos:** El productor activa o desactiva en vivo qué categorías comparte (historial sanitario, métricas de peso, ubicación exacta, datos genéticos).
   - **Simulador de Actores:** Alterna entre Productor, Auditor SENASA y Frigorífico; los datos no autorizados se muestran protegidos.
