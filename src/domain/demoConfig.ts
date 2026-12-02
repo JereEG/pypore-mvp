@@ -305,9 +305,8 @@ export const BOVINE_SEED_RECORD: AnimalRecord = {
   ],
 };
 
-export const SEED_ANIMAL_RECORD: AnimalRecord = BUFFALO_SEED_RECORD;
+export const SEED_ANIMAL_RECORD: AnimalRecord = BOVINE_SEED_RECORD;
 
 export const DEMO_ANIMAL_RECORDS: AnimalRecord[] = [
-  BUFFALO_SEED_RECORD,
   BOVINE_SEED_RECORD,
 ];

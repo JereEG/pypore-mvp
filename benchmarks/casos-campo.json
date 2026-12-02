@@ -11,10 +11,10 @@
   },
   {
     "id": "case-02",
-    "input": "ayer pesamos el bufalo AR-05-BUF-0108 dio 254 kg en la bascula",
+    "input": "ayer pesamos la vaca AR-05-8842-A dio 254 kg en la bascula",
     "expected": {
       "type": "PESAJE",
-      "quantityOrId": "AR-05-BUF-0108",
+      "quantityOrId": "AR-05-8842-A",
       "location": "",
       "visibilityCategory": "shareWeightMetrics"
     }
@@ -31,11 +31,11 @@
   },
   {
     "id": "case-04",
-    "input": "nacio un bucerro de la bufala 104 en estero norte peso 38kg",
+    "input": "nacio un ternero de la vaca 104 en potrero norte peso 38kg",
     "expected": {
       "type": "NACIMIENTO",
       "quantityOrId": "38kg",
-      "location": "estero norte",
+      "location": "potrero norte",
       "visibilityCategory": "shareGeneticData"
     }
   },
@@ -91,10 +91,10 @@
   },
   {
     "id": "case-10",
-    "input": "despache 20 bufalos a faena sin señal desde el monte",
+    "input": "despache 20 vacas a faena sin señal desde el campo",
     "expected": {
       "type": "TRASLADO",
-      "quantityOrId": "20 bufalos",
+      "quantityOrId": "20 vacas",
       "location": "",
       "visibilityCategory": "shareExactLocation"
     }

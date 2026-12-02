@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pyporé · Trazabilidad Ganadera Soberana",
-  description: "Pasaporte digital ganadero con soberanía de datos y sellado inmutable en Hedera Consensus Service. Punta de lanza en producción bubalina.",
+  title: "Pyporé · Trazabilidad Ganadera Bovina",
+  description: "Pasaporte digital para ganado vacuno con resguardo de datos comerciales y sellado inmutable en Hedera Consensus Service.",
   icons: {
     icon: "/logo.svg",
   },

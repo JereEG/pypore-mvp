@@ -44,7 +44,6 @@ export function AnimalHeaderCard() {
           <div className="print:hidden mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Selector de ejemplar">
             {availableAnimals.map((animal) => {
               const isSelected = animal.caravanaId === animalRecord.caravanaId;
-              const isBuffalo = animal.caravanaId.includes('BUF');
               return (
                 <button
                   key={animal.caravanaId}
@@ -57,9 +56,7 @@ export function AnimalHeaderCard() {
                       : 'bg-emerald-900/60 text-emerald-200/80 hover:bg-emerald-900 hover:text-white'
                   }`}
                 >
-                  <span className="block truncate">
-                    {isBuffalo ? 'Búfalo · Punta de Lanza' : 'Bovino · Braford'}
-                  </span>
+                  <span className="block truncate">Bovino · {animal.breed}</span>
                   <span className="font-mono text-[10px] opacity-85">{animal.caravanaId}</span>
                 </button>
               );
