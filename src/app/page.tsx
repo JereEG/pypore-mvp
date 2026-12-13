@@ -268,27 +268,12 @@ const TEAM_MEMBERS: TeamMember[] = [
     linkedinUrl: 'https://www.linkedin.com/in/facundo-cubells',
   },
   {
-    name: 'Luciana Belén Canteros',
-    role: 'Ciencia de Datos y Analítica',
-    badge: 'FaCENA · UNNE',
-    description:
-      'Analista Programadora Universitaria y Diplomada en Ciencia de Datos (UNNE). Data Scientist en SEGEM enfocada en análisis aplicado y automatización documental.',
-    linkedinUrl: 'https://www.linkedin.com/in/luciana-belen-canteros-729513318',
-  },
-  {
     name: 'Facundo Nicolás González',
     role: 'Ingeniería de Datos y Visión Computacional',
     badge: 'FaCENA · UNNE',
     description:
       'Estudiante avanzado de Lic. en Sistemas (FaCENA - UNNE). Desarrollo de servicios backend, bases de datos y automatización inteligente para procesos productivos.',
     linkedinUrl: 'https://www.linkedin.com/in/facundo-n-gonzalez',
-  },
-  {
-    name: 'Diego Cristóbal Escalante',
-    role: 'Soporte Operativo en Campo',
-    badge: 'Soporte',
-    description:
-      'Asistencia operativa, implementación en establecimientos y acompañamiento continuo a productores y usuarios de la plataforma.',
   },
 ];
 
