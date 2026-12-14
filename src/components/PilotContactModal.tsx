@@ -13,6 +13,52 @@ interface PilotContactModalProps {
 
 type SubmitState = 'idle' | 'loading' | 'success' | 'error';
 
+interface ContactApiResponse {
+  ok?: boolean;
+  error?: string;
+  allowClientFormSubmit?: boolean;
+}
+
+async function sendDirectViaFormSubmit(params: {
+  email: string;
+  message: string;
+  topic: string;
+}): Promise<{ ok: boolean; needsActivation: boolean }> {
+  const response = await fetch(
+    `https://formsubmit.co/ajax/${encodeURIComponent(BUSINESS_CONTACT.email)}`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `[Pyporé] ${params.topic} — ${params.email}`,
+        _replyto: params.email,
+        _captcha: 'false',
+        _template: 'table',
+        _honey: '',
+        email: params.email,
+        motivo: params.topic,
+        mensaje: params.message,
+      }),
+    }
+  );
+
+  const result = (await response.json().catch(() => null)) as {
+    success?: unknown;
+    message?: unknown;
+  } | null;
+
+  const succeeded = response.ok && (result?.success === true || result?.success === 'true');
+  if (succeeded) {
+    return { ok: true, needsActivation: false };
+  }
+
+  const providerMessage = typeof result?.message === 'string' ? result.message : '';
+  return { ok: false, needsActivation: /activat/i.test(providerMessage) };
+}
+
 export function PilotContactModal({
   buttonLabel,
   topic = 'Piloto Comercial / Inversión',
@@ -49,6 +95,8 @@ export function PilotContactModal({
 
   const handleSubmit = async (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
     setStatus('loading');
     setErrorText('');
 
@@ -57,23 +105,54 @@ export function PilotContactModal({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: email.trim(),
-          message: message.trim(),
+          email: trimmedEmail,
+          message: trimmedMessage,
           topic,
         }),
       });
 
-      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      const data = (await response.json().catch(() => null)) as ContactApiResponse | null;
 
-      if (!response.ok) {
-        setErrorText(data?.error ?? 'No se pudo enviar tu consulta. Reintentá.');
-        setStatus('error');
+      if (response.ok && data?.ok) {
+        setStatus('success');
+        setEmail('');
+        setMessage('');
         return;
       }
 
-      setStatus('success');
-      setEmail('');
-      setMessage('');
+      if (data?.allowClientFormSubmit) {
+        try {
+          const directResult = await sendDirectViaFormSubmit({
+            email: trimmedEmail,
+            message: trimmedMessage,
+            topic,
+          });
+          if (directResult.ok) {
+            setStatus('success');
+            setEmail('');
+            setMessage('');
+            return;
+          }
+          if (directResult.needsActivation) {
+            setErrorText(
+              `Falta confirmar el enlace "Activate Form" enviado a ${BUSINESS_CONTACT.email} (revisá Bandeja o Spam). Podés enviar tu consulta directo por Gmail.`
+            );
+          } else {
+            setErrorText(
+              'No pudimos completar el envío automático. Enviá tu consulta directo por Gmail Web o tu app de correo.'
+            );
+          }
+          setStatus('error');
+          return;
+        } catch {
+          setErrorText('No pudimos completar el envío automático. Podés usar Gmail o tu app de correo.');
+          setStatus('error');
+          return;
+        }
+      }
+
+      setErrorText(data?.error ?? 'No se pudo enviar tu consulta. Probá con Gmail o tu app de correo.');
+      setStatus('error');
     } catch {
       setErrorText('Error de conexión. Podés reintentar o abrir Gmail directo.');
       setStatus('error');
@@ -85,6 +164,10 @@ export function PilotContactModal({
   )}&su=${encodeURIComponent(`Pyporé — ${topic}`)}&body=${encodeURIComponent(
     `Mi correo: ${email}\n\n${message}`
   )}`;
+
+  const mailtoUrl = `mailto:${BUSINESS_CONTACT.email}?subject=${encodeURIComponent(
+    `Pyporé — ${topic}`
+  )}&body=${encodeURIComponent(`Mi correo: ${email}\n\n${message}`)}`;
 
   return (
     <>
@@ -197,15 +280,24 @@ export function PilotContactModal({
               {status === 'loading' ? 'Enviando…' : 'Enviar consulta'}
             </button>
 
-            <a
-              href={gmailComposeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 px-3 py-2 text-[11px] font-semibold text-stone-600 transition hover:bg-stone-50 hover:text-stone-900"
-            >
-              <span>Abrir en Gmail Web</span>
-              <ExternalLink size={12} />
-            </a>
+            <div className="grid grid-cols-2 gap-2">
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 px-3 py-2 text-[11px] font-semibold text-stone-600 transition hover:bg-stone-50 hover:text-stone-900"
+              >
+                <span>Gmail Web</span>
+                <ExternalLink size={12} />
+              </a>
+              <a
+                href={mailtoUrl}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 px-3 py-2 text-[11px] font-semibold text-stone-600 transition hover:bg-stone-50 hover:text-stone-900"
+              >
+                <Mail size={12} />
+                <span>App de correo</span>
+              </a>
+            </div>
           </div>
         </form>
       </dialog>
