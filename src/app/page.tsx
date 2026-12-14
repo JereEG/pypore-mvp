@@ -277,66 +277,13 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
 ];
 
-function TickCounterArtwork() {
-  return (
-    <svg viewBox="0 0 400 225" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="tickBg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#022c22" />
-          <stop offset="100%" stopColor="#064e3b" />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="225" fill="url(#tickBg)" />
-      <g stroke="#10b981" strokeOpacity="0.18" strokeWidth="1">
-        <line x1="0" y1="45" x2="400" y2="45" />
-        <line x1="0" y1="90" x2="400" y2="90" />
-        <line x1="0" y1="135" x2="400" y2="135" />
-        <line x1="0" y1="180" x2="400" y2="180" />
-        <line x1="80" y1="0" x2="80" y2="225" />
-        <line x1="160" y1="0" x2="160" y2="225" />
-        <line x1="240" y1="0" x2="240" y2="225" />
-        <line x1="320" y1="0" x2="320" y2="225" />
-      </g>
-      <circle cx="200" cy="112" r="76" fill="#022c22" fillOpacity="0.7" stroke="#34d399" strokeOpacity="0.45" strokeWidth="2" />
-      <circle cx="200" cy="112" r="56" stroke="#10b981" strokeOpacity="0.35" strokeDasharray="4 4" strokeWidth="1.5" />
-      <ellipse cx="176" cy="96" rx="11" ry="8" transform="rotate(-18 176 96)" fill="#fbbf24" fillOpacity="0.85" />
-      <ellipse cx="218" cy="92" rx="10" ry="7" transform="rotate(24 218 92)" fill="#fbbf24" fillOpacity="0.85" />
-      <ellipse cx="195" cy="128" rx="12" ry="8" transform="rotate(8 195 128)" fill="#fbbf24" fillOpacity="0.85" />
-      <ellipse cx="228" cy="126" rx="9" ry="7" transform="rotate(-28 228 126)" fill="#fbbf24" fillOpacity="0.85" />
-      <rect x="158" y="80" width="36" height="32" rx="4" stroke="#34d399" strokeWidth="2" fill="none" />
-      <rect x="202" y="76" width="32" height="30" rx="4" stroke="#34d399" strokeWidth="2" fill="none" />
-      <rect x="177" y="114" width="36" height="28" rx="4" stroke="#34d399" strokeWidth="2" fill="none" />
-      <rect x="213" y="112" width="30" height="28" rx="4" stroke="#34d399" strokeWidth="2" fill="none" />
-      <rect x="22" y="20" width="142" height="26" rx="6" fill="#064e3b" stroke="#34d399" strokeOpacity="0.45" />
-      <text x="34" y="37" fill="#a7f3d0" fontSize="10" fontFamily="monospace" fontWeight="bold">
-        CONTEO IA · AÑO CERO
-      </text>
-      <rect x="254" y="178" width="124" height="26" rx="6" fill="#022c22" stroke="#fbbf24" strokeOpacity="0.55" />
-      <text x="266" y="195" fill="#fbbf24" fontSize="10" fontFamily="monospace" fontWeight="bold">
-        HUEVOS: 4 DETECTADOS
-      </text>
-    </svg>
-  );
-}
-
-const HISTORY_MILESTONES = [
-  {
-    period: 'Año Cero · Origen Sanitario',
-    title: 'Automatización del Conteo de Huevos de Garrapata',
-    description:
-      'Resolución tecnológica de problemas sanitarios concretos en el campo correntino para proteger la sanidad y el rendimiento del rodeo.',
-    badge: 'Sanidad & Productividad',
-    artwork: 'tick',
-  },
-  {
-    period: 'Actualidad · NEA TECH 2026',
-    title: '1° Puesto Track Internacional de Hedera',
-    description:
-      'Reconocimiento a la arquitectura de Pasaporte Digital Ganadero con control de datos comerciales y sellado inmutable para auditoría internacional.',
-    badge: '1° Premio · Validación de Mercado',
-    artwork: 'award',
-  },
-] as const;
+const AWARD_MILESTONE = {
+  period: 'Actualidad · NEA TECH 2026',
+  title: '1° Puesto Track Internacional de Hedera',
+  description:
+    'Reconocimiento a la arquitectura de Pasaporte Digital Ganadero con control de datos comerciales y sellado inmutable para auditoría internacional.',
+  badge: '1° Premio · Validación de Mercado',
+};
 
 export default function LandingPage() {
   return (
@@ -877,8 +824,8 @@ export default function LandingPage() {
           className="border-y border-emerald-900/80 bg-emerald-950 py-16 text-white sm:py-20"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="rounded-2xl border border-emerald-800 bg-emerald-900/30 p-6 shadow-xl sm:p-10">
-              <div className="max-w-3xl">
+            <div className="grid items-center gap-8 rounded-2xl border border-emerald-800 bg-emerald-900/30 p-6 shadow-xl sm:p-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-amber-300 ring-1 ring-amber-400/30">
                   <History size={13} />
                   Trayectoria en el Sector
@@ -886,52 +833,40 @@ export default function LandingPage() {
                 <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Nuestra Historia
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-emerald-100/90 sm:text-lg">
-                  Pyporé nació aplicando tecnología a problemas concretos del sector ganadero en
-                  Corrientes: desde el conteo automatizado de huevos de garrapata para proteger la
-                  sanidad del rodeo hasta consolidarse como plataforma de trazabilidad comercial
+                <p className="mt-4 text-base leading-relaxed text-emerald-100/90">
+                  Pyporé nació en Corrientes para transformar el registro ganadero en una ventaja
+                  comercial verificable, consolidándose como plataforma de trazabilidad bovina
                   premiada con el 1° Puesto en el Track Internacional de Hedera en NEA TECH 2026.
                 </p>
+
+                <div className="mt-6 rounded-xl border border-emerald-800/90 bg-emerald-950/70 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                      {AWARD_MILESTONE.period}
+                    </span>
+                    <span className="rounded-full bg-emerald-600/20 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
+                      {AWARD_MILESTONE.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 text-lg font-bold text-white">{AWARD_MILESTONE.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
+                    {AWARD_MILESTONE.description}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
-                {HISTORY_MILESTONES.map((milestone) => (
-                  <article
-                    key={milestone.period}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-emerald-800/90 bg-emerald-950/70 shadow-lg"
-                  >
-                    <div className="aspect-video w-full overflow-hidden border-b border-emerald-800/80 bg-emerald-950">
-                      {milestone.artwork === 'tick' ? (
-                        <TickCounterArtwork />
-                      ) : (
-                        <Image
-                          src="/images/hito-premio-hedera.jpg"
-                          alt="Premiación 1° Puesto Track Hedera en NEA TECH 2026 - Pyporé"
-                          width={1024}
-                          height={768}
-                          className="h-full w-full object-cover"
-                        />
-                      )}
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                            {milestone.period}
-                          </span>
-                          <span className="rounded-full bg-emerald-600/20 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30">
-                            {milestone.badge}
-                          </span>
-                        </div>
-                        <h3 className="mt-2.5 text-lg font-bold text-white">{milestone.title}</h3>
-                        <p className="mt-2 text-xs leading-relaxed text-emerald-100/80 sm:text-sm">
-                          {milestone.description}
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+              <div className="lg:col-span-7">
+                <article className="overflow-hidden rounded-2xl border border-emerald-800/90 bg-emerald-950/70 shadow-lg">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-emerald-950">
+                    <Image
+                      src="/images/hito-premio-hedera.jpg"
+                      alt="Premiación 1° Puesto Track Hedera en NEA TECH 2026 - Pyporé"
+                      width={1024}
+                      height={768}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </article>
               </div>
             </div>
           </div>
